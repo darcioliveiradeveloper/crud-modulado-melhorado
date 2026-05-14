@@ -1,0 +1,32 @@
+[
+  {
+    "nome": "Darci",
+    "cargo": "CEO",
+    "salario": 5000,
+    "email": "darci@gmail.com",
+    "telefones": [
+      "42 999042297"
+    ],
+    "id": 1
+  },
+  {
+    "nome": "Dion",
+    "cargo": "DEV",
+    "salario": 3000,
+    "email": "dion@gmail.com",
+    "telefones": [
+      "42 999999999"
+    ],
+    "id": 2
+  },
+  {
+    "nome": "Carioca",
+    "cargo": "Dev",
+    "salario": 1000,
+    "email": "carioca@gmail.com",
+    "telefones": [
+      "42 88888888888"
+    ],
+    "id": 3
+  }
+]

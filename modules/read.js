@@ -1,56 +1,66 @@
-const { listaFuncionarios } = require('./store')
+const {
+  listaFuncionarios,
+  buscarPorEmail,
+  buscarPorNome,
+  buscarPorTelefone,
+  buscaMaiorSalario,
+  buscaMenorSalario
+} = require('./store')
 
-function listandoFuncionario(lista) {
-  console.log('\n\n-------------------LISTA DE FUNCIONARIOS-------------------\n\n')
-  lista.forEach((element, index) => {
-    console.log(`\nID: ${index + 1} || Nome: ${element.nome} | Cargo: ${element.cargo} | Salário: ${element.salario}\n`)
-  })
+function imprimirFuncionario(f) {
+  console.log(`ID: ${f.id} || Nome: ${f.nome} | Cargo: ${f.cargo} | Salário: ${f.salario}`)
+  console.log(`Email: ${f.email}`)
+  console.log('Telefones:')
+  f.telefones.forEach((tel, i) => console.log(`   ${i + 1}. ${tel}`))
+  console.log('-------------------------------------------------------\n')
 }
 
-function maiorSalario(voltarMenu) {
+function listandoFuncionario(voltarMenu) {
   if (listaFuncionarios.length === 0) {
-    console.log('\nNão há funcionários cadastrados.\n')
+    console.log('Não há funcionários cadastrados.\n')
     voltarMenu()
     return
   }
-
-  let salarioMaior = listaFuncionarios[0].salario
-  listaFuncionarios.forEach((objetoAtual) => {
-    if (objetoAtual.salario > salarioMaior) {
-      salarioMaior = objetoAtual.salario
-    }
-  })
-
-  const salariosMaiores = listaFuncionarios.filter((f) => f.salario === salarioMaior)
-
-  console.log('\n-----------------------Lista de funcionarios com maiores salarios--------------------')
-  salariosMaiores.forEach((todasMaiores) =>
-    console.log(`\n Nome: ${todasMaiores.nome} --- salario: ${salarioMaior}\n\n`),
-  )
+  listaFuncionarios.forEach(imprimirFuncionario)
   voltarMenu()
 }
 
-function menorSalario(voltarMenu) {
-  if (listaFuncionarios.length === 0) {
-    console.log('\nNão há funcionários cadastrados.\n')
-    voltarMenu()
-    return
-  }
-
-  let salariomenor = listaFuncionarios[0].salario
-  listaFuncionarios.forEach((objetoAtual) => {
-    if (objetoAtual.salario < salariomenor) {
-      salariomenor = objetoAtual.salario
-    }
-  })
-
-  const salariosmenores = listaFuncionarios.filter((f) => f.salario === salariomenor)
-
-  console.log('\n-----------------------Lista de funcionarios com menores salarios--------------------')
-  salariosmenores.forEach((todasmenores) =>
-    console.log(`\n Nome: ${todasmenores.nome} --- salario: ${salariomenor}\n\n`),
-  )
+function buscarFuncionarioPorEmail(email, voltarMenu) {
+  const funcionario = buscarPorEmail(email)
+  funcionario ? imprimirFuncionario(funcionario) : console.log(`Nenhum funcionário com e-mail: ${email}\n`)
   voltarMenu()
 }
 
-module.exports = { listandoFuncionario, maiorSalario, menorSalario }
+function buscarFuncionarioPorNome(nome, voltarMenu) {
+  const funcionarios = buscarPorNome(nome)
+  funcionarios.length ? funcionarios.forEach(imprimirFuncionario) : console.log(`Nenhum funcionário com nome: ${nome}\n`)
+  voltarMenu()
+}
+
+function buscarFuncionarioPorTelefone(telefone, voltarMenu) {
+  const funcionarios = buscarPorTelefone(telefone)
+  funcionarios.length ? funcionarios.forEach(imprimirFuncionario) : console.log(`Nenhum funcionário com telefone: ${telefone}\n`)
+  voltarMenu()
+}
+
+function funcionarioMaiorSalario(voltarMenu) {
+  const funcionario = buscaMaiorSalario()
+  funcionario ? imprimirFuncionario(funcionario) : console.log('Não há funcionários cadastrados.\n')
+  voltarMenu()
+}
+
+function funcionarioMenorSalario(voltarMenu) {
+  const funcionario = buscaMenorSalario()
+  funcionario ? imprimirFuncionario(funcionario) : console.log('Não há funcionários cadastrados.\n')
+  voltarMenu()
+}
+
+module.exports = { 
+  listandoFuncionario, 
+  buscarFuncionarioPorEmail, 
+  buscarFuncionarioPorNome, 
+  buscarFuncionarioPorTelefone,
+  funcionarioMaiorSalario,
+  funcionarioMenorSalario
+}
+

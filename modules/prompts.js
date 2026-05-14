@@ -1,18 +1,13 @@
-/**
- * Lista funcionários, solicita ID numérico e chama callback(rl, voltarMenu, id).
- * id é 1-based (como exibido na listagem).
- */
 function promptIdFuncionario(rl, lista, listar, mensagemContexto, voltarMenu, callback) {
-  listar(lista)
-  rl.question(`Selecione o ID de um funcionario para ${mensagemContexto}`, (input) => {
-    const idSelecionado = parseInt(input, 10)
-    if (Number.isNaN(idSelecionado) || idSelecionado < 1 || idSelecionado > lista.length) {
-      console.log('Digite um id valido!!')
-      promptIdFuncionario(rl, lista, listar, mensagemContexto, voltarMenu, callback)
-      return
-    }
+  listar(voltarMenu)
+  rl.question(`Selecione o ID de um funcionário para ${mensagemContexto}`, (input) => {
+    const idSelecionado = parseInt(input.trim(), 10)
+    if (Number.isNaN(idSelecionado)) { console.log('⚠️ Digite um número válido!\n'); return promptIdFuncionario(rl, lista, listar, mensagemContexto, voltarMenu, callback) }
+    const funcionario = lista.find(f => f.id === idSelecionado)
+    if (!funcionario) { console.log('⚠️ Funcionário não encontrado.\n'); return promptIdFuncionario(rl, lista, listar, mensagemContexto, voltarMenu, callback) }
     callback(rl, voltarMenu, idSelecionado)
   })
 }
 
 module.exports = { promptIdFuncionario }
+
